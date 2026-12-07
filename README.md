@@ -1,1 +1,23 @@
-# Smart Learning Companion
+# Smart Learning Companion: An Algorithm-Driven Study Planner
+
+**Author:** Songxi Chen (csx537)
+
+## Project Description
+Smart Learning Companion is an algorithm-driven study planner designed to help students optimize their review schedules and manage daily study time. Unlike traditional static to-do lists, this system uses a simplified **SM-2 spaced-repetition algorithm** to calculate memory decay and track topic mastery. It also employs a **priority-weighted greedy scheduling algorithm** to dynamically allocate a user's limited daily time budget across the weakest, most urgent, and hardest topics. The application features both a lightweight Command-Line Interface (CLI) and a full Desktop Graphical User Interface (GUI) built with `tkinter`.
+
+## Inputs & Outputs
+
+**Inputs:**
+- Knowledge points (Name, Subject, Difficulty 1-5).
+- Optional Exam Dates (using relative dates like "Tomorrow" or "1 Week Later").
+- Quiz Accuracy (scored from 0.0 to 1.0, representing practice question correct rates).
+- Daily Available Time Budget (in minutes).
+
+**Outputs:**
+- **Today's Plan:** A prioritized list of study tasks with allocated time (including anti-fatigue time splitting).
+- **Weakest Points:** A ranking of knowledge points based on current calculated mastery.
+- **Upcoming Review Schedule:** A calendar view showing which topics are due for review on which future dates.
+- **Visual Dashboard:** A color-coded bar chart visualizing the mastery level of each knowledge point.
+
+## Quick Start
+Please refer to [REPLICATION.md](REPLICATION.md) for detailed setup and execution instructions.
