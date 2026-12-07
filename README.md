@@ -21,3 +21,8 @@ Smart Learning Companion is an algorithm-driven study planner designed to help s
 
 ## Quick Start
 Please refer to [REPLICATION.md](REPLICATION.md) for detailed setup and execution instructions.
+
+## Demo & Testing Features
+To make testing and demonstration easier, the GUI includes a **"Load Demo Data"** button. 
+- **Purpose:** This button instantly populates the system with sample knowledge points (e.g., Python OOP, SM-2 Algorithm, Machine Learning) and mock quiz records. 
+- **Benefit:** It allows users (and evaluators) to quickly see the priority-based scheduling, time allocation, and visual charts without spending time on manual data entry.
