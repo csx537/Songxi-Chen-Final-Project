@@ -430,19 +430,42 @@ class StudyPlannerGUI:
         
         kps = list(self.student.knowledge_points.values())
         
-        start_x, start_y, bar_width, spacing, max_height = 50, 350, 60, 40, 250
+        # --- 核心修改点开始 ---
+        bar_width, spacing, max_height = 60, 40, 250
         
-        total_width = start_x + len(kps) * (bar_width + spacing) + 100
+        # 获取当前画布的真实宽度（如果窗口拉大，这个值会变大）
+        canvas_width = self.canvas.winfo_width()
+        if canvas_width <= 1:  # 防止程序刚启动时没获取到宽度
+            canvas_width = 900 
+            
+        # 计算图表的总宽度
+        chart_total_width = len(kps) * (bar_width + spacing)
+        
+        # 计算起始 X 坐标，保证图表居中。
+        # 留出左侧 Y 轴刻度的空间（大概 50 像素）
+        start_x = max(80, (canvas_width - chart_total_width) // 2 + 20)
+        
+        start_y = 350
+        
+        # 动态设置滚动区域 (如果不希望横向滚动，宽度直接固定为 canvas_width)
+        # 如果你想保留横向滚动功能，就保留下面的逻辑：
+        total_width = max(canvas_width, start_x + chart_total_width + 100)
         self.canvas.config(scrollregion=(0, 0, total_width, 400))
+        # --- 核心修改点结束 ---
 
-        self.canvas.create_line(start_x - 10, start_y, start_x + len(kps) * (bar_width + spacing), start_y, width=2)
+        # 画坐标轴
+        self.canvas.create_line(start_x - 10, start_y, start_x + chart_total_width, start_y, width=2)
         self.canvas.create_line(start_x - 10, start_y, start_x - 10, start_y - max_height, width=2)
         
+        # 画 Y 轴刻度和背景线
         for i in range(0, 11, 2):
             y = start_y - (i / 10) * max_height
             self.canvas.create_line(start_x - 15, y, start_x - 10, y)
+            # 可以加一条浅灰色的横向辅助线，显得更专业
+            self.canvas.create_line(start_x - 10, y, start_x + chart_total_width, y, fill="#eeeeee", dash=(4, 4))
             self.canvas.create_text(start_x - 35, y, text=f"{i*10}%", font=("Arial", 10))
             
+        # 画柱状图
         for i, kp in enumerate(kps):
             mastery = kp.mastery()
             x1 = start_x + i * (bar_width + spacing)
@@ -452,9 +475,10 @@ class StudyPlannerGUI:
             color = "#F44336" if mastery < 0.4 else ("#FFC107" if mastery <= 0.7 else "#4CAF50")
             self.canvas.create_rectangle(x1, y1, x2, y2, fill=color, outline="black")
             self.canvas.create_text(x1 + bar_width/2, y1 - 15, text=f"{mastery:.0%}", font=("Arial", 11, "bold"))
+            
+            # 处理名称太长的问题
             display_name = f"{kp.kp_id[:6]}..({kp.subject})" if len(kp.kp_id) > 6 else f"{kp.kp_id}({kp.subject})"
             self.canvas.create_text(x1 + bar_width/2, start_y + 15, text=display_name, font=("Arial", 10))
-
 if __name__ == "__main__":
     root = tk.Tk()
     app = StudyPlannerGUI(root)

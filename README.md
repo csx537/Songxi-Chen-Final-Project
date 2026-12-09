@@ -26,3 +26,11 @@ Please refer to [REPLICATION.md](REPLICATION.md) for detailed setup and executio
 To make testing and demonstration easier, the GUI includes a **"Load Demo Data"** button. 
 - **Purpose:** This button instantly populates the system with sample knowledge points (e.g., Python OOP, SM-2 Algorithm, Machine Learning) and mock quiz records. 
 - **Benefit:** It allows users (and evaluators) to quickly see the priority-based scheduling, time allocation, and visual charts without spending time on manual data entry.
+
+## Feedback to the suggestions on demo fair
+
+**1. Anti-Fatigue Time Splitting (Pomodoro Technique)**
+Instead of scheduling a solid 2-hour block for a single topic, the UI automatically splits long sessions into chunks of 40 minutes or less (e.g., `40 + 40 + 20 min`). This design decision is grounded in cognitive science and the Pomodoro technique. It respects the limits of human sustained attention and prevents cognitive overload, ensuring the student actually retains the material.
+
+**2. Why No Real-Time Timer? (Design Trade-off)**
+A deliberate design choice was made to exclude a real-time, "no-rest" countdown timer. While a timer is an execution tool, *Smart Learning Companion* is an **algorithmic planning tool**. Real-time enforcement (like screen-locking) can induce anxiety and contradicts the anti-fatigue philosophy. The system provides the scientifically calculated schedule and exact durations; users are free to use their phones or existing tools for the actual countdown. The computational core focuses on calculating the optimal priority and time allocation, rather than acting as a screen locker.
